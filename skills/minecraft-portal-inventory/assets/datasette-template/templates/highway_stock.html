@@ -1,0 +1,78 @@
+{% extends "highway_base.html" %}
+{% from "highway_macros.html" import portal_picker, pager, bars %}
+{% block title %}Stock · Highway Inventory{% endblock %}
+{% block body %}
+<section class="page-heading">
+  <div><h1>Find stock</h1><p>Search an item to see its recorded quantity and chest locations.</p></div>
+  <a class="button button-light" href="{{ csv_url }}">Export CSV</a>
+</section>
+<form class="filters" method="get" action="/stock">
+  {% if view != 'table' %}<input name="view" type="hidden" value="{{ view }}">{% endif %}
+  <label class="field field-wide">Item
+    <input name="q" type="search" value="{{ q }}" placeholder="Bamboo, iron ingot, …" maxlength="80">
+  </label>
+  {{ portal_picker(portals, portal, portal_label) }}
+  <button class="button" type="submit">Search</button>
+  {% if q or portal %}<a class="clear" href="{{ link('/stock', view=view if view != 'table' else None) }}">Clear filters</a>{% endif %}
+</form>
+<nav class="stock-view-tabs" aria-label="Stock view">
+  {% for mode, label in [('table', 'Table'), ('chart', 'Bar chart'), ('treemap', 'Treemap')] %}
+  <a href="{{ link('/stock', portal=portal, q=q, view=mode if mode != 'table' else None) }}"{% if view == mode %} aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</nav>
+{% if view == 'chart' %}
+  {% if stock_chart.bars %}
+  <section class="stock-chart" aria-label="Stock comparison">
+    {{ bars(stock_chart, number, scrollable=true) }}
+  </section>
+  {% else %}
+  <p class="empty-state">No item types match these filters.</p>
+  {% endif %}
+{% elif view == 'treemap' %}
+  {% if stock_treemap.tiles %}
+  <figure class="chart stock-treemap">
+    <figcaption class="treemap-caption" id="treemap-caption">
+      <div>
+        <h2>{{ stock_treemap.title }}</h2>
+        <p>Tile area shows each type’s share of {{ number(stock_treemap.total) }} recorded items.</p>
+      </div>
+      <p id="treemap-readout" aria-hidden="true">{{ stock_treemap.tiles[0].detail }}</p>
+    </figcaption>
+    <div class="treemap-tiles" role="group" aria-labelledby="treemap-caption">
+      {% for tile in stock_treemap.tiles %}
+      <a class="treemap-tile{% if loop.first %} treemap-leading{% endif %}"
+         href="{{ link('/locations', item=tile.item_id, portal=portal) }}"
+         aria-label="{{ tile.detail }}" title="{{ tile.detail }}"
+         style="--left: {{ tile.left }}; --top: {{ tile.top }}; --width: {{ tile.width }}; --height: {{ tile.height }}">
+        <span class="treemap-tile-label" aria-hidden="true">
+          <strong>{{ tile.label }}</strong><span>{{ number(tile.units) }}</span>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </figure>
+  {% else %}
+  <p class="empty-state">No item types match these filters.</p>
+  {% endif %}
+{% else %}
+<div class="table-wrap" tabindex="0" aria-label="Item stock results">
+  <table>
+    <caption class="visually-hidden">Inventory items and the quantity and storage locations for each type</caption>
+    <thead><tr><th scope="col">Item</th><th class="numeric" scope="col">Items</th><th class="numeric" scope="col">Occupied slots</th><th class="numeric" scope="col">Containers</th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <th scope="row"><a href="{{ link('/locations', item=row.item_id, portal=portal) }}">{{ item_label(row.item_id) }}</a></th>
+        <td class="numeric">{{ number(row.units) }}</td>
+        <td class="numeric">{{ number(row.stacks) }}</td>
+        <td class="numeric">{{ number(row.containers) }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4" class="empty-state">No item types match these filters.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{{ pager(paging) }}
+{% endif %}
+{% endblock %}

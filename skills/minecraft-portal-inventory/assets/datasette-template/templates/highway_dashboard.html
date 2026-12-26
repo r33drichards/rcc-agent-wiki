@@ -1,0 +1,37 @@
+{% extends "highway_base.html" %}
+{% from "highway_macros.html" import bars %}
+{% block body %}
+<section class="page-heading">
+  <div>
+    <h1>Highway Inventory</h1>
+    <p>{{ portal_count }} surveyed waypoints · {% if totals.radius == totals.max_radius %}{{ totals.radius }}-block scan radius{% else %}{{ totals.radius }}–{{ totals.max_radius }}-block scan radii{% endif %} · {{ scan_date }}</p>
+  </div>
+  <a class="button" href="/stock">Find stock <span aria-hidden="true">→</span></a>
+</section>
+
+<dl class="metrics">
+  <div><dt>Items counted</dt><dd>{{ number(totals.units) }}</dd></div>
+  <div><dt>Item types</dt><dd>{{ number(totals.item_types) }}</dd></div>
+  <div><dt>Chest blocks</dt><dd>{{ number(totals.chest_blocks) }}</dd></div>
+  <div><dt>Known free slots</dt><dd><a href="/storage">{{ number(totals.free_slots) }}</a></dd></div>
+</dl>
+
+<section class="comparison" aria-label="Inventory charts">
+  <div class="chart-section">
+    {% if portal_chart.bars %}
+    <p class="chart-finding">{{ portal_chart.bars[0].label }} holds <strong>{{ portal_share }}%</strong> of recorded items.</p>
+    {{ bars(portal_chart, number) }}
+    {% endif %}
+  </div>
+  <div class="chart-section">
+    {% if item_chart.bars %}
+    <p class="chart-finding"><strong>{{ item_chart.bars[0].label }}</strong> leads the item counts.</p>
+    {{ bars(item_chart, number) }}
+    {% endif %}
+  </div>
+</section>
+<footer class="snapshot-note">
+  <p>Read-only inventory snapshot.{% if totals.loot_blocks %}
+  <a href="/storage?status=loot">{{ number(totals.loot_blocks) }} unopened loot chests</a> are indexed by location.{% endif %}</p>
+</footer>
+{% endblock %}

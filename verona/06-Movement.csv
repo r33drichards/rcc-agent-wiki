@@ -1,0 +1,8 @@
+lane,load,first,last,blocks,corrected_moves,start_energy,item,already_loaded,projected_add,end_energy
+west,3,7,10,2345,3362,142,charcoal,42,0,140
+mid,1,1,3,1687,2838,0,dried_kelp_block,15,0,162
+mid,2,4,6,1773,2860,162,dried_kelp_block,0,15,302
+mid,3,7,10,2618,3398,302,charcoal,0,41,184
+east,1,1,3,2138,2704,0,dried_kelp_block,15,0,296
+east,2,4,6,1870,2710,296,dried_kelp_block,0,13,186
+east,3,7,9,2254,3010,186,charcoal,0,37,136

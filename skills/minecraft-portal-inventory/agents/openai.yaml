@@ -1,0 +1,4 @@
+interface:
+  display_name: "Minecraft Portal Inventory"
+  short_description: "Verify Minecraft inventories and SQLite snapshots"
+  default_prompt: "Use $minecraft-portal-inventory to check survey coverage and reconcile a private Minecraft inventory snapshot."

@@ -1,0 +1,22 @@
+{
+  "title": "Highway Inventory",
+  "description": "Chest inventory by surveyed waypoint and dimension.",
+  "allow_sql": false,
+  "databases": {
+    "inventory": {
+      "title": "Highway inventory snapshot",
+      "description": "Storage surveyed around waypoints in their recorded dimensions. Counts cover captured inventory slots.",
+      "tables": {
+        "portal_summary": {"title": "Portal scan summary"},
+        "portal_full_chest_inventory": {
+          "title": "Inventory by portal and chest",
+          "description": "Every item slot in the scanned chests, including matching halves of double chests at the scan boundary."
+        },
+        "chest_items": {"title": "Individual item stacks"},
+        "chests": {"title": "Chest coordinates and inventory status"},
+        "portals": {"title": "Portal waypoints and scan coverage"},
+        "double_chest_pairs": {"title": "Double chest pairs"}
+      }
+    }
+  }
+}

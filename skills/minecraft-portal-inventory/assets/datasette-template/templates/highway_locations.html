@@ -1,0 +1,32 @@
+{% extends "highway_base.html" %}
+{% from "highway_macros.html" import coordinates %}
+{% block title %}{{ item_label(item) }} · Highway Inventory{% endblock %}
+{% block body %}
+<section class="page-heading">
+  <div>
+    <a class="back" href="{{ link('/stock', portal=portal) }}">← Stock</a>
+    <h1>{{ item_label(item) }}</h1>
+    <p><code>{{ item }}</code> · {{ number(units) }} recorded items{% if portal %} at {{ portal_label(portal) }}{% endif %}</p>
+  </div>
+  <a class="button button-light" href="{{ csv_url }}">Export CSV</a>
+</section>
+<div class="table-wrap" tabindex="0" aria-label="Chest locations">
+  <table>
+    <caption class="visually-hidden">Chest blocks containing {{ item_label(item) }}</caption>
+    <thead><tr><th scope="col">Portal</th><th scope="col">Coordinates</th><th class="numeric" scope="col">Items</th><th class="numeric" scope="col">Occupied slots</th><th scope="col">Details</th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <th scope="row"><a href="{{ link('/stock', portal=row.waypoint) }}">{{ portal_label(row.waypoint) }}</a><small class="cell-note">{{ row.dimension }}</small></th>
+        <td>{{ coordinates('%d, %d, %d'|format(row.x, row.y, row.z)) }}{% if not row.within_radius %}<small class="cell-note">Companion half</small>{% endif %}</td>
+        <td class="numeric">{{ number(row.units) }}</td>
+        <td class="numeric">{{ number(row.stacks) }}</td>
+        <td><a href="{{ link('/inventory/portal_full_chest_inventory', container_id__exact=row.container_id, waypoint__exact=row.waypoint) }}">View chest</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="empty-state">No recorded chest locations for this item.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

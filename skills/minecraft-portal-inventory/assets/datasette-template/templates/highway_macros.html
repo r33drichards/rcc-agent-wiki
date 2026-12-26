@@ -1,0 +1,48 @@
+{% macro portal_picker(portals, selected, portal_label) -%}
+<label class="field">Portal
+  <select name="portal">
+    <option value="">All portals</option>
+    {% for name in portals %}
+    <option value="{{ name }}"{% if name == selected %} selected{% endif %}>{{ portal_label(name) }}</option>
+    {% endfor %}
+  </select>
+</label>
+{%- endmacro %}
+
+{% macro pager(paging) -%}
+{% if paging.prev or paging.next %}
+<nav class="pager" aria-label="Results pages">
+  {% if paging.prev %}<a class="button button-light" href="{{ paging.prev }}">Previous</a>{% endif %}
+  <span>Page {{ paging.current }}</span>
+  {% if paging.next %}<a class="button button-light" href="{{ paging.next }}">Next</a>{% endif %}
+</nav>
+{% endif %}
+{%- endmacro %}
+
+{% macro coordinates(text) -%}
+<span class="coordinates">
+  <code>{{ text }}</code>
+  <button class="copy" type="button" data-copy="{{ text }}" aria-label="Copy coordinates {{ text }}">Copy</button>
+</span>
+{%- endmacro %}
+
+{% macro bars(chart, number, scrollable=false) -%}
+<figure class="chart">
+  <figcaption><h2>{{ chart.title }}</h2></figcaption>
+  <ol class="bars"{% if scrollable %} tabindex="0" aria-label="Matching items"{% endif %}>
+    {% for row in chart.bars %}
+    <li>
+      <a class="bar-row" href="{{ row.href }}">
+        <span class="bar-name">{{ row.label }}</span>
+        <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+          <rect class="bar-fill{% if loop.first %} bar-leading{% endif %}" width="{{ row.percent }}" height="10"/>
+          <line class="bar-reference" x1="{{ chart.median_percent }}" x2="{{ chart.median_percent }}" y1="0" y2="10" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <span class="bar-number">{{ number(row.units) }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="reference-note"><span aria-hidden="true"></span> Median of shown values {{ number(chart.median) }}</p>
+</figure>
+{%- endmacro %}

@@ -1,0 +1,8 @@
+kind: wasmer.io/App.v0
+owner: "__WASMER_OWNER__"
+name: "__WASMER_APP__"
+package: .
+env:
+  INVENTORY_DEPLOYED: "1"
+  HOST: "0.0.0.0"
+  PORT: "80"

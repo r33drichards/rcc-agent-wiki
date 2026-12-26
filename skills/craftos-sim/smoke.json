@@ -1,0 +1,11 @@
+{
+  "timeout_ms": 15000,
+  "nodes": [
+    {
+      "label": "step",
+      "collect": true,
+      "world_lua": "return {start={x=0,y=1,z=0,facing='south',fuel=16},test=function(s) s.assertPos(0,1,1) s.assertFuel(15) s.assertEq(s.facing(),'south') end}",
+      "program": "local ok,err=turtle.forward() assert(ok,err)"
+    }
+  ]
+}

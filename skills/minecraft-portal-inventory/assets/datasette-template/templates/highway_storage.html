@@ -1,0 +1,44 @@
+{% extends "highway_base.html" %}
+{% from "highway_macros.html" import portal_picker, pager, coordinates %}
+{% block title %}Storage · Highway Inventory{% endblock %}
+{% block body %}
+<section class="page-heading">
+  <div>
+    <h1>Storage locations</h1>
+    <p>{% if scan_radius %}{{ portal_label(portal) }} · {{ number(scan_radius) }}-block scan radius{% else %}Find usable space, empty chests, and unopened loot chests.{% endif %}</p>
+  </div>
+  <a class="button button-light" href="{{ csv_url }}">Export CSV</a>
+</section>
+<form class="filters" method="get" action="/storage">
+  {{ portal_picker(portals, portal, portal_label) }}
+  <label class="field">Chest status
+    <select name="status">
+      {% for value, label in [('space','Has free slots'),('empty','Empty chests'),('loot','Unopened loot'),('all','All chests')] %}
+      <option value="{{ value }}"{% if status == value %} selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button class="button" type="submit">Filter</button>
+</form>
+<div class="table-wrap" tabindex="0" aria-label="Storage results">
+  <table>
+    <caption class="visually-hidden">Chest locations, used slots and confirmed free slots</caption>
+    <thead><tr><th scope="col">Portal</th><th scope="col">Coordinates</th><th scope="col">Chest</th><th class="numeric" scope="col">Used slots</th><th class="numeric" scope="col">Free slots</th><th scope="col">Details</th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <th scope="row"><a href="{{ link('/stock', portal=row.waypoint) }}">{{ portal_label(row.waypoint) }}</a><small class="cell-note">{{ row.dimension }}</small></th>
+        <td class="coordinate-list">{% for value in row.coordinates.split(' / ') %}{{ coordinates(value) }}{% endfor %}</td>
+        <td>{{ 'Double' if row.blocks == 2 else 'Single' }}{% if row.loot_blocks %}<small class="cell-note">Unopened loot</small>{% endif %}</td>
+        <td class="numeric">{{ number(row.used_slots) if row.loot_blocks < row.blocks else '—' }}</td>
+        <td class="numeric">{{ number(row.free_slots) if row.loot_blocks < row.blocks else '—' }}</td>
+        <td><a href="{{ link('/inventory/portal_full_chest_inventory', container_id__exact=row.container_id, waypoint__exact=row.waypoint) }}">View chest</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6" class="empty-state">No chest locations match these filters.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{{ pager(paging) }}
+{% endblock %}

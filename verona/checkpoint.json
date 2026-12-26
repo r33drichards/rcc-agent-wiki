@@ -1,0 +1,671 @@
+{
+  "survey_utc": "2026-12-24T04:43:49Z",
+  "status": "Historical construction checkpoint. Disconnected. No live dispatch.",
+  "verified_through_ticket": {
+    "west": 6,
+    "mid": 0,
+    "east": 0
+  },
+  "matching_targets": 3886,
+  "verified_pads": [
+    [
+      8,
+      -1,
+      -6,
+      "cobblestone"
+    ],
+    [
+      9,
+      -1,
+      -6,
+      "cobblestone"
+    ],
+    [
+      10,
+      -1,
+      -6,
+      "cobblestone"
+    ],
+    [
+      12,
+      -1,
+      -6,
+      "cobblestone"
+    ],
+    [
+      13,
+      -1,
+      -6,
+      "cobblestone"
+    ],
+    [
+      14,
+      -2,
+      -6,
+      "cobblestone"
+    ],
+    [
+      14,
+      -1,
+      -6,
+      "cobblestone"
+    ],
+    [
+      15,
+      -2,
+      -6,
+      "cobblestone"
+    ],
+    [
+      15,
+      -1,
+      -6,
+      "cobblestone"
+    ]
+  ],
+  "temporary_covers": {
+    "mid": [
+      11,
+      -1,
+      -7,
+      "cobblestone",
+      1
+    ],
+    "east": [
+      13,
+      -1,
+      -2,
+      "bamboo_planks",
+      2
+    ]
+  },
+  "ladder_mouths": [
+    [
+      11,
+      -1,
+      -6
+    ],
+    [
+      13,
+      -1,
+      -3
+    ]
+  ],
+  "next_load": {
+    "west": 3,
+    "mid": 1,
+    "east": 1
+  },
+  "fuel_at_dock": {
+    "west": {
+      "starting": 142,
+      "kind": "charcoal",
+      "qty": 42
+    },
+    "mid": {
+      "starting": 0,
+      "kind": "dried_kelp_block",
+      "qty": 15
+    },
+    "east": {
+      "starting": 0,
+      "kind": "dried_kelp_block",
+      "qty": 15
+    }
+  },
+  "staged_zero_based": {
+    "west": {
+      "0": [
+        "end_stone",
+        64
+      ],
+      "1": [
+        "end_stone",
+        64
+      ],
+      "2": [
+        "end_stone",
+        37
+      ],
+      "12": [
+        "charcoal",
+        1
+      ],
+      "13": [
+        "end_stone",
+        64
+      ],
+      "14": [
+        "end_stone",
+        64
+      ],
+      "15": [
+        "end_stone",
+        64
+      ],
+      "16": [
+        "end_stone",
+        64
+      ],
+      "17": [
+        "end_stone",
+        18
+      ],
+      "23": [
+        "end_stone",
+        64
+      ],
+      "24": [
+        "end_stone",
+        36
+      ],
+      "30": [
+        "charcoal",
+        1
+      ],
+      "32": [
+        "charcoal",
+        1
+      ]
+    },
+    "mid": {
+      "0": [
+        "bamboo",
+        52
+      ],
+      "10": [
+        "cobblestone",
+        64
+      ],
+      "11": [
+        "cobblestone",
+        64
+      ],
+      "12": [
+        "cobblestone",
+        64
+      ],
+      "13": [
+        "cobblestone",
+        64
+      ],
+      "14": [
+        "cobblestone",
+        61
+      ],
+      "15": [
+        "end_stone",
+        64
+      ],
+      "16": [
+        "end_stone",
+        64
+      ],
+      "17": [
+        "end_stone",
+        64
+      ],
+      "18": [
+        "end_stone",
+        4
+      ],
+      "20": [
+        "wheat",
+        8
+      ],
+      "22": [
+        "charcoal",
+        1
+      ],
+      "23": [
+        "end_stone",
+        64
+      ],
+      "24": [
+        "end_stone",
+        64
+      ],
+      "25": [
+        "end_stone",
+        64
+      ],
+      "26": [
+        "end_stone",
+        24
+      ],
+      "27": [
+        "mangrove_log",
+        3
+      ],
+      "28": [
+        "mud",
+        32
+      ],
+      "30": [
+        "wheat",
+        8
+      ],
+      "32": [
+        "charcoal",
+        3
+      ],
+      "33": [
+        "end_stone",
+        64
+      ],
+      "34": [
+        "end_stone",
+        64
+      ],
+      "35": [
+        "end_stone",
+        58
+      ],
+      "37": [
+        "mud",
+        12
+      ]
+    },
+    "east": {
+      "0": [
+        "cobblestone",
+        64
+      ],
+      "1": [
+        "cobblestone",
+        64
+      ],
+      "2": [
+        "cobblestone",
+        64
+      ],
+      "3": [
+        "cobblestone",
+        64
+      ],
+      "4": [
+        "cobblestone",
+        64
+      ],
+      "5": [
+        "cobblestone",
+        64
+      ],
+      "6": [
+        "cobblestone",
+        64
+      ],
+      "7": [
+        "cobblestone",
+        64
+      ],
+      "8": [
+        "cobblestone",
+        64
+      ],
+      "9": [
+        "cobblestone",
+        64
+      ],
+      "10": [
+        "cobblestone",
+        64
+      ],
+      "11": [
+        "cobblestone",
+        64
+      ],
+      "12": [
+        "cobblestone",
+        64
+      ],
+      "13": [
+        "cobblestone",
+        12
+      ],
+      "15": [
+        "charcoal",
+        1
+      ],
+      "16": [
+        "bamboo",
+        5
+      ],
+      "17": [
+        "bamboo",
+        36
+      ],
+      "18": [
+        "bamboo",
+        32
+      ],
+      "19": [
+        "cobblestone",
+        64
+      ],
+      "20": [
+        "cobblestone",
+        64
+      ],
+      "21": [
+        "cobblestone",
+        64
+      ],
+      "22": [
+        "cobblestone",
+        64
+      ],
+      "23": [
+        "cobblestone",
+        64
+      ],
+      "24": [
+        "cobblestone",
+        64
+      ],
+      "25": [
+        "cobblestone",
+        64
+      ],
+      "26": [
+        "cobblestone",
+        64
+      ],
+      "27": [
+        "cobblestone",
+        64
+      ],
+      "28": [
+        "cobblestone",
+        12
+      ],
+      "29": [
+        "end_stone",
+        64
+      ],
+      "30": [
+        "end_stone",
+        64
+      ],
+      "31": [
+        "end_stone",
+        40
+      ],
+      "33": [
+        "bamboo",
+        64
+      ],
+      "34": [
+        "bamboo",
+        64
+      ],
+      "35": [
+        "bamboo",
+        64
+      ],
+      "37": [
+        "cobblestone",
+        64
+      ],
+      "38": [
+        "cobblestone",
+        28
+      ],
+      "39": [
+        "end_stone",
+        64
+      ],
+      "40": [
+        "end_stone",
+        64
+      ],
+      "41": [
+        "end_stone",
+        48
+      ],
+      "42": [
+        "mangrove_log",
+        10
+      ],
+      "43": [
+        "mud",
+        17
+      ],
+      "44": [
+        "wheat",
+        20
+      ],
+      "46": [
+        "charcoal",
+        4
+      ]
+    }
+  },
+  "last_recorded_output": {
+    "dirt": 69,
+    "cobble": 2348,
+    "endstone": 4788,
+    "lava": 6,
+    "torches": 316
+  },
+  "funds": {
+    "cargo_box_quantity": 2,
+    "max_KRO_total": 2,
+    "observed_spend_by_this_agent": 0,
+    "receipt_reconciliation_required": true
+  },
+  "verified_feed_gaps": {
+    "west": {
+      "mud": 611,
+      "mangrove_log": 294
+    },
+    "mid": {
+      "bamboo": 542,
+      "mud": 414,
+      "mangrove_log": 66
+    },
+    "east": {
+      "bamboo": 131,
+      "mangrove_log": 36,
+      "mud": 26
+    }
+  },
+  "pending_slab_approaches": [
+    [
+      "west",
+      8,
+      344,
+      -11,
+      18,
+      16,
+      "S"
+    ],
+    [
+      "west",
+      8,
+      348,
+      -15,
+      18,
+      16,
+      "W"
+    ],
+    [
+      "west",
+      8,
+      352,
+      -19,
+      18,
+      16,
+      "W"
+    ],
+    [
+      "west",
+      8,
+      356,
+      -23,
+      18,
+      16,
+      "W"
+    ],
+    [
+      "mid",
+      4,
+      436,
+      -7,
+      8,
+      16,
+      "E"
+    ],
+    [
+      "mid",
+      4,
+      439,
+      -4,
+      8,
+      16,
+      "E"
+    ],
+    [
+      "mid",
+      4,
+      447,
+      4,
+      8,
+      16,
+      "E"
+    ],
+    [
+      "mid",
+      4,
+      450,
+      7,
+      8,
+      16,
+      "E"
+    ],
+    [
+      "mid",
+      4,
+      454,
+      11,
+      8,
+      16,
+      "E"
+    ],
+    [
+      "mid",
+      7,
+      424,
+      11,
+      18,
+      16,
+      "S"
+    ],
+    [
+      "mid",
+      7,
+      428,
+      7,
+      18,
+      16,
+      "W"
+    ],
+    [
+      "mid",
+      7,
+      431,
+      4,
+      18,
+      16,
+      "W"
+    ],
+    [
+      "mid",
+      7,
+      439,
+      -4,
+      18,
+      16,
+      "W"
+    ],
+    [
+      "mid",
+      7,
+      442,
+      -7,
+      18,
+      16,
+      "W"
+    ],
+    [
+      "east",
+      5,
+      299,
+      23,
+      8,
+      16,
+      "W"
+    ],
+    [
+      "east",
+      5,
+      303,
+      19,
+      8,
+      16,
+      "W"
+    ],
+    [
+      "east",
+      5,
+      307,
+      15,
+      8,
+      16,
+      "W"
+    ],
+    [
+      "east",
+      8,
+      314,
+      23,
+      18,
+      16,
+      "W"
+    ],
+    [
+      "east",
+      8,
+      318,
+      19,
+      18,
+      16,
+      "W"
+    ],
+    [
+      "east",
+      8,
+      322,
+      15,
+      18,
+      16,
+      "W"
+    ]
+  ],
+  "sha256": {
+    "routes/west.lua": "e8f0498aac564ad4dc17fab2837b97f3e14cc8665d78662a9797e8b68b2d8417",
+    "routes/mid.lua": "09d4ecff92f7e58ae4d374df0d68b4d811fc4655171977801cacefe73707e6c3",
+    "routes/east.lua": "dcfd9c93269afea20bc70141ca05b1cb057814e57a35edc74f929dc9a789154e",
+    "mill/mwest.lua": "6ce5be8b2228843cbd37c0863577a523dc602001ac66d6369f9e920ebbf690e2",
+    "mill/mmid.lua": "ba4cf1220df0ed9d447bfdb4b57b50273b976f463250a0299cb8834abf1aa2e6",
+    "mill/meast.lua": "5f697d94de7a879adbd5aa2614253bad78bf5d8b816661e65eadbe073e4c5f7e",
+    "placement.json": "498e4239ad1eb67b4b32b2cbba9b6846d585d736d991a6746446075478a0a2da",
+    "loads.json": "efe371ffee94e6b7e725b24791ebbcb8098ebe5426b2f1fbdf99cd47204ef1ea",
+    "Load order.csv": "70fb3a39f7adf074394584785f45b843e7436e6626349e554c8304576b4a9221"
+  },
+  "installed_source_sha256": {
+    "repairslab/mason.lua": "d7288e2544c9ed99a03a8db227eb7bd1859ceac3538dd64649b1f7620b47808c",
+    "shift/mill.lua": "876ef3d57447b90cf3b338113ad8ebc4df0cf5261735e13e6155a7529681b098"
+  },
+  "matched_indices_sha256": "67dd5437fcf12b375e3fb24d3b7ddbbe963d8cf495b3e59b680228723537d539"
+}

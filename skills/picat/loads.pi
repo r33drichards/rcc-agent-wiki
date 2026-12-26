@@ -1,0 +1,13 @@
+% Synthetic transport problem. A box has 27 slots. Each material stacks to 64.
+import cp.
+
+main =>
+    Amounts = [140,73,32],
+    Slots = [((Q+63) // 64) : Q in Amounts],
+    Vars = [Boxes,Free],
+    Boxes :: 0..10, Free :: 0..26,
+    27*Boxes #= sum(Slots)+Free,
+    solve(Vars),
+    println(Slots), println(Vars),
+    Boxes == 1, Free == 21,
+    println("PASS one box, six occupied slots").

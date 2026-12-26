@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Highway Inventory{% endblock %}</title>
+  <link rel="stylesheet" href="/highway-assets/inventory.css">
+  <script src="/highway-assets/inventory.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell nav-wrap">
+      <a href="/dashboard" class="wordmark"><span class="mark" aria-hidden="true"></span>Highway Inventory</a>
+      <nav aria-label="Main navigation">
+        <a href="/dashboard"{% if active == 'overview' %} aria-current="page"{% endif %}>Overview</a>
+        <a href="/stock"{% if active == 'stock' %} aria-current="page"{% endif %}>Stock</a>
+        <a href="/storage"{% if active == 'storage' %} aria-current="page"{% endif %}>Storage</a>
+      </nav>
+      <a href="/inventory" class="native-link">Datasette <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    {% block body %}{% endblock %}
+  </main>
+  <p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>
+</body>
+</html>

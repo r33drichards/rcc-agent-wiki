@@ -1,0 +1,30 @@
+% Bounded local planning. The first Y target is top-1. The last is bottom.
+target([X,Top,Z,W,D,_Bottom,_Limit], I) = T =>
+    Area = W*D, Layer = I // Area, Index = I mod Area,
+    Column = Index // D, Row = Index mod D,
+    (Column mod 2 == 0 -> Along = Row ; Along = D-1-Row),
+    T = {X+Column, Top-1-Layer, Z-Along}.
+
+plan_cycle(Cfg, Cursor, Plan, Next) =>
+    Cfg = [_X,Top,_Z,W,D,Bottom,Limit],
+    W > 0, D > 0, Top > Bottom, Limit > 0, Limit =< 1024,
+    Total = W * D * (Top-Bottom),
+    Cursor >= 0, Cursor =< Total,
+    Next = min(Total, Cursor+Limit),
+    if Cursor == Next then
+        Plan = []
+    else
+        Plan = [$mine(T) : I in Cursor..Next-1, T = target(Cfg,I)] ++ [$dump]
+    end.
+
+main =>
+    Cfg = [0,2,0,2,3,0,5],
+    plan_cycle(Cfg, 0, A, N1),
+    plan_cycle(Cfg, N1, B, N2),
+    plan_cycle(Cfg, N2, C, N3),
+    plan_cycle(Cfg, N3, D, N4),
+    N1 == 5, N2 == 10, N3 == 12, N4 == 12, D == [],
+    target(Cfg,0) == {0,1,0}, target(Cfg,3) == {1,1,-2},
+    target(Cfg,5) == {1,1,0}, target(Cfg,11) == {1,0,0},
+    println(A), println(B), println(C),
+    println("PASS 12 targets over three loads").
